@@ -1,0 +1,28 @@
+{% import "partials/ui.html" as ui with context %}
+<section class="section dark" id="app-features" aria-labelledby="app-title">
+  <div class="container split">
+    <div class="app-previews reveal">
+      <figure>
+        <img src="{{ root }}assets/img/app/categories-{{ t.lang }}.webp" alt="{{ t.app_categories_caption }}" width="676" height="574" loading="lazy">
+        <figcaption>{{ t.app_categories_caption }}</figcaption>
+      </figure>
+      <figure>
+        <img src="{{ root }}assets/img/app/coins-ar.webp" alt="{{ t.app_coins_alt }}" width="687" height="157" loading="lazy">
+        <figcaption>{{ t.app_coins_caption }}</figcaption>
+      </figure>
+    </div>
+    <div class="split-copy">
+      <p class="kicker">{{ t.app_kicker }}</p>
+      <h2 id="app-title">{{ t.app_h2 }}</h2>
+      <div class="feature-grid">
+        {% for icon, h, p in t.app %}
+        <article class="feature reveal">
+          <span class="feature-ico">{{ ui.icon(icon) }}</span>
+          <h3>{{ h }}</h3>
+          <p>{{ p }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

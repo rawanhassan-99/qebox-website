@@ -1,0 +1,42 @@
+{% import "partials/ui.html" as ui with context %}
+<footer class="site-footer" id="contact">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img class="footer-logo" src="{{ root }}assets/img/logo.webp" alt="{{ t.brand }}" width="94" height="120" loading="lazy">
+      <h2>{{ t.brand }}</h2>
+      <p>{{ t.footer_tag }}</p>
+      <address>{{ ui.icon("pin") }}<span>{{ t.address }}</span></address>
+      <a href="{{ c.BRANCH_MAP_URL }}" target="_blank" rel="noopener">{{ t.branch_map }}</a>
+    </div>
+    <nav aria-label="{{ t.f_links }}">
+      <h2>{{ t.f_links }}</h2>
+      <ul>
+        {% for href, label in t.nav %}<li><a href="{{ home }}{{ href }}">{{ label }}</a></li>{% endfor %}
+        <li><a href="{{ privacy_url }}">{{ t.privacy }}</a></li>
+        <li><a href="{{ returns_url }}">{{ t.returns }}</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>{{ t.f_support }}</h2>
+      <ul class="contact-list">
+        <li><a href="tel:{{ c.HOTLINE }}">{{ ui.icon("call") }}<span>{{ t.hotline }}: <span dir="ltr">{{ c.HOTLINE }}</span></span></a></li>
+        <li><a href="https://wa.me/{{ c.WHATSAPP }}" rel="noopener" target="_blank"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/><path class="fill" d="M9.4 8.2c.3-.5.8-.5 1.1 0l.6 1.3c.1.3 0 .6-.2.8l-.5.5a5 5 0 0 0 2.6 2.6l.5-.5c.2-.2.5-.3.8-.2l1.3.6c.5.3.5.8 0 1.1-.6.5-1.3.8-2.1.6a7.6 7.6 0 0 1-4.6-4.6c-.2-.8.1-1.5.5-2.2z"/></svg><span>{{ t.whatsapp }}: <span dir="ltr">{{ c.WHATSAPP_DISPLAY }}</span></span></a></li>
+        <li><a href="mailto:{{ c.EMAIL }}">{{ ui.icon("mail") }}<span>{{ c.EMAIL }}</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>{{ t.f_follow }}</h2>
+      <ul class="social">
+        <li><a href="{{ c.FACEBOOK }}" rel="noopener" target="_blank" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M13.4 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.7v3h2.6V21z"/></svg></a></li>
+        <li><a href="{{ c.INSTAGRAM }}" rel="noopener" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="fill" cx="17.3" cy="6.7" r="1.1"/></svg></a></li>
+        <li><a href="https://wa.me/{{ c.WHATSAPP }}" rel="noopener" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/><path class="fill" d="M9.4 8.2c.3-.5.8-.5 1.1 0l.6 1.3c.1.3 0 .6-.2.8l-.5.5a5 5 0 0 0 2.6 2.6l.5-.5c.2-.2.5-.3.8-.2l1.3.6c.5.3.5.8 0 1.1-.6.5-1.3.8-2.1.6a7.6 7.6 0 0 1-4.6-4.6c-.2-.8.1-1.5.5-2.2z"/></svg></a></li>
+      </ul>
+      <h2 class="mt">{{ t.f_app }}</h2>
+      {% include "partials/stores.html" %}
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© {{ c.YEAR }} {{ t.rights }}</p>
+    <a class="lang-switch" href="{{ other_url }}" hreflang="{{ t.other }}" lang="{{ t.other }}">{{ ui.icon("globe") }}<span>{{ t.other_label }}</span></a>
+  </div>
+</footer>

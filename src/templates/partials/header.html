@@ -1,0 +1,23 @@
+{% import "partials/ui.html" as ui with context %}
+<header class="site-header" id="top" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="{{ home }}" aria-label="{{ t.brand }} — {{ t.home }}">
+      <img src="{{ root }}assets/img/logo.webp" alt="{{ t.brand }}" width="44" height="56">
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="{{ t.menu }}">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="{{ t.menu }}">
+      <ul>
+        <li><a href="{{ home }}#top" data-spy="top">{{ t.home }}</a></li>
+        {% for href, label in t.nav %}
+        <li><a href="{{ home }}{{ href }}" data-spy="{{ href[1:] }}">{% if href == "#contact" %}{{ ui.icon("call") }}{% endif %}{{ label }}</a></li>
+        {% endfor %}
+      </ul>
+      <div class="nav-actions">
+        <a class="lang-switch" href="{{ other_url }}" hreflang="{{ t.other }}" lang="{{ t.other }}">{{ ui.icon("globe") }}<span>{{ t.other_label }}</span></a>
+        <a class="btn btn-primary" href="{{ home }}#download">{{ t.download }}</a>
+      </div>
+    </nav>
+  </div>
+</header>

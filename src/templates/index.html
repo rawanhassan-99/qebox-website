@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% import "partials/ui.html" as ui with context %}
+{% block head %}
+<script type="application/ld+json">{{ jsonld }}</script>
+{% endblock %}
+{% block main %}
+{% for name in ["hero", "why", "categories", "how", "app", "offers", "areas", "about", "faq", "download"] %}
+{% include "sections/" ~ name ~ ".html" %}
+{% endfor %}
+{% endblock %}

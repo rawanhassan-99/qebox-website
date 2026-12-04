@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حمّل تطبيق كيبوكس | Download the Qebox app</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="stylesheet" href="../assets/css/styles.css?v={{ v }}">
+<script>
+(function () {
+  var ua = navigator.userAgent || "";
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (ios) { location.replace("{{ c.IOS_URL }}"); }
+  else if (/Android/i.test(ua)) { location.replace("{{ c.ANDROID_URL }}"); }
+})();
+</script>
+</head>
+<body class="app-redirect">
+<main class="container narrow center">
+  <img src="../assets/img/logo.webp" alt="كيبوكس ماركت" width="126" height="160">
+  <h1>{{ ar.app_page_title }}</h1>
+  <p>{{ ar.app_page_p }}</p>
+  <p>{{ ar.app_page_choose }}</p>
+  {% set t = ar %}{% set root = "../" %}{% include "partials/stores.html" %}
+  <p lang="en" dir="ltr" class="muted">{{ en.app_page_choose }}</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{% import "partials/ui.html" as ui with context %}
+<section class="section" aria-labelledby="how-title">
+  <div class="container">
+    <p class="kicker">{{ t.how_kicker }}</p>
+    <h2 id="how-title">{{ t.how_h2 }}</h2>
+    <ol class="steps">
+      {% for h, p in t.how %}
+      <li class="reveal"><span class="step-num">{{ loop.index }}</span><h3>{{ h }}</h3><p>{{ p }}</p></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>

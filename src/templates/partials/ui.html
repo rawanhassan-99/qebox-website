@@ -1,0 +1,65 @@
+{#- Shared building blocks. Import with: {% import "partials/ui.html" as ui with context %} -#}
+
+{% macro icon(name, cls="") -%}
+<svg class="ico{{ ' ' ~ cls if cls }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{{ icons[name] }}</svg>
+{%- endmacro %}
+
+{#- One category tile: real text label + transparent product cut-out on the app's gradient. -#}
+{% macro cat_tile(cat, lazy=True) -%}
+{%- set key, ar, en, c1, c2 = cat -%}
+<span class="cat" style="--c1:{{ c1 }};--c2:{{ c2 }}">
+  <span class="cat-name">{{ ar if t.lang == 'ar' else en }}</span>
+  <img class="cat-img" src="{{ root }}assets/img/cats/{{ key }}.webp" alt=""{% if lazy %} loading="lazy"{% endif %} decoding="async">
+</span>
+{%- endmacro %}
+
+{#- Live recreation of the app's home screen (crisp at any size, follows the page language).
+    live=True makes the three header buttons and the search bar real links. -#}
+{% macro app_screen(variant="home", live=False, cats_n=9) -%}
+{%- set u = t.ui -%}
+{%- set tag = "a" if live else "span" -%}
+<div class="screen" role="{{ 'group' if live else 'img' }}" aria-label="{{ u.screen_label }}"{% if live %} data-live{% endif %}>
+  <div class="ui-top">
+    <div class="ui-row">
+      <{{ tag }} class="ui-loc"{% if live %} href="#areas" data-tip="{{ u.areas }}"{% endif %}>
+        {{ icon("pin") }}
+        <span class="ui-loc-txt"><small>{{ u.deliver_to }}</small><b data-rotate='{{ rotate_areas|tojson|forceescape }}'>{{ rotate_areas[0] }}</b></span>
+        {{ icon("chevron", "ui-chev") }}
+      </{{ tag }}>
+      <span class="ui-actions">
+        <{{ tag }} class="ui-btn"{% if live %} href="#contact" aria-label="{{ u.support }}" data-tip="{{ u.support }}"{% endif %}>{{ icon("headset") }}</{{ tag }}>
+        <{{ tag }} class="ui-btn ui-gift"{% if live %} href="#offers" aria-label="{{ u.offers }}" data-tip="{{ u.offers }}"{% endif %}>{{ icon("gift") }}</{{ tag }}>
+      </span>
+    </div>
+    <{{ tag }} class="ui-search"{% if live %} href="#categories"{% endif %}>
+      {{ icon("search") }}
+      <span class="ui-search-txt">{{ u.search }} <span class="ui-type" data-words='{{ u.search_words|tojson|forceescape }}'>{{ u.search_words|join("، " if t.lang == "ar" else ", ") }}…</span></span>
+    </{{ tag }}>
+  </div>
+  <div class="ui-body">
+    {% if variant == "track" %}{{ track_card(inline=True) }}{% endif %}
+    <p class="ui-h">{{ u.shop_by }}</p>
+    <span class="ui-cats">
+      {% for cat in cats[:cats_n] %}{{ cat_tile(cat, lazy=not live) }}{% endfor %}
+    </span>
+  </div>
+</div>
+{%- endmacro %}
+
+{#- Order-tracking card from the app; main.js steps it through the three statuses. -#}
+{% macro track_card(inline=False) -%}
+{%- set u = t.ui -%}
+<span class="track{{ ' track-inline' if inline }}" data-track>
+  <span class="track-head">
+    <span class="track-ico">{{ icon("clock") }}</span>
+    <span class="track-copy">
+      <span class="track-meta">{{ u.order }} <span dir="ltr">#QB•••4635</span> · {{ u.one_item }}</span>
+      <span class="track-eta">{{ u.arrives }} {{ u.time }}</span>
+      <span class="track-status" data-status>{{ u.steps[0] }}</span>
+    </span>
+  </span>
+  <span class="track-steps" data-steps='{{ u.steps|tojson|forceescape }}'>
+    {% for s in u.steps %}<span class="track-step{{ ' on' if loop.first }}"><i></i>{{ s }}</span>{% endfor %}
+  </span>
+</span>
+{%- endmacro %}

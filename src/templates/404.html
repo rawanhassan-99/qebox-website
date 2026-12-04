@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block main %}
+<section class="section policy not-found">
+  <div class="container narrow center">
+    <p class="nf-code" aria-hidden="true">404</p>
+    <h1>{{ t.not_found_h }}</h1>
+    <p>{{ t.not_found_p }}</p>
+    <a class="btn btn-primary" href="{{ home }}">{{ t.back_home }}</a>
+  </div>
+</section>
+{% endblock %}

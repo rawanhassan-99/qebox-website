@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="{{ t.lang }}" dir="{{ t.dir }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page_title }}</title>
+{% set desc = page_desc or t.description %}
+<meta name="description" content="{{ desc }}">
+{% if not noindex %}
+<link rel="canonical" href="{{ canonical }}">
+<link rel="alternate" hreflang="ar" href="{{ alt_ar }}">
+<link rel="alternate" hreflang="en" href="{{ alt_en }}">
+<link rel="alternate" hreflang="x-default" href="{{ alt_ar }}">
+{% endif %}
+<meta name="theme-color" content="#00352F">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ t.brand }}">
+<meta property="og:title" content="{{ page_title }}">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ site }}/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ t.brand }}">
+<meta property="og:locale" content="{{ t.locale }}">
+<meta property="og:locale:alternate" content="{{ 'en_US' if t.lang == 'ar' else 'ar_EG' }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ root }}assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="{{ root }}assets/img/apple-touch-icon.png">
+<link rel="preload" href="{{ root }}assets/fonts/readex-pro-{{ 'arabic' if t.lang == 'ar' else 'latin' }}-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ root }}assets/css/styles.css?v={{ v }}">
+{% block head %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#main">{{ t.skip }}</a>
+
+{% include "partials/header.html" %}
+
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+
+{% include "partials/footer.html" %}
+<script src="{{ root }}assets/js/main.js?v={{ v }}" defer></script>
+</body>
+</html>

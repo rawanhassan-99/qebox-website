@@ -1,0 +1,14 @@
+{% import "partials/ui.html" as ui with context %}
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="container narrow">
+    <h2 id="faq-title" class="center">{{ t.faq_h2 }}</h2>
+    <div class="faq">
+      {% for q, a in t.faq %}
+      <details{% if loop.first %} open{% endif %}>
+        <summary>{{ q }}</summary>
+        <p>{{ a }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>

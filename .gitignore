@@ -1,0 +1,11 @@
+# build output (GitHub Actions rebuilds it from src/)
+dist/
+__pycache__/
+*.pyc
+
+# local tooling / leftovers
+.wrangler/
+node_modules/
+.vercel-tools/
+*.zip
+.env*

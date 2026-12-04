@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="section policy">
+  <div class="container narrow">
+    <h1>{{ heading }}</h1>
+    {% for p in body %}<p>{{ p }}</p>{% endfor %}
+    <p class="policy-contact">{{ t.hotline }}: <a href="tel:{{ c.HOTLINE }}" dir="ltr">{{ c.HOTLINE }}</a> · {{ t.whatsapp }}: <a href="https://wa.me/{{ c.WHATSAPP }}" dir="ltr">{{ c.WHATSAPP_DISPLAY }}</a></p>
+    <a class="btn btn-primary" href="{{ home }}">{{ t.back_home }}</a>
+  </div>
+</section>
+{% endblock %}

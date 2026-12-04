@@ -1,0 +1,36 @@
+{% import "partials/ui.html" as ui with context %}
+{#- Delivery areas: copy + truck on one side, a tilted, slowly scrolling wall of area tiles on the
+    other. The wall is decorative; the real list is the sr-only <ul>. -#}
+<section class="section areas-sec" id="areas" aria-labelledby="areas-title">
+  <div class="container areas-grid">
+    <div class="areas-copy">
+      <p class="kicker">{{ t.areas_kicker }}</p>
+      <h2 id="areas-title">{{ t.areas_h2 }}</h2>
+      <p class="lead-dark">{{ t.areas_p }}</p>
+      <p class="area-note">{{ ui.icon("call") }}<a href="tel:{{ c.HOTLINE }}">{{ t.areas_none }}</a></p>
+      <div class="truck-stage reveal">{% include "partials/truck.html" %}</div>
+    </div>
+    <div class="areas-wall-wrap">
+      <div class="areas-wall" aria-hidden="true">
+        <div class="wall-tilt">
+          {% for col in area_columns %}
+          <div class="wall-col{{ ' rev' if loop.index is even }}" style="--dur:{{ 46 + loop.index * 5 }}s">
+            <ul class="wall-track">
+              {% for _ in range(2) %}{% for en, ar in col %}
+              <li class="wall-tile">{{ ui.icon("pin") }}<span>{{ ar if t.lang == 'ar' else en }}</span></li>
+              {% endfor %}{% endfor %}
+            </ul>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      <button class="wall-toggle" type="button" aria-pressed="false" data-pause="{{ t.areas_pause }}" data-play="{{ t.areas_play }}" aria-label="{{ t.areas_pause }}">
+        <svg class="ico ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+        <svg class="ico ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
+      </button>
+    </div>
+    <ul class="sr-only" aria-label="{{ t.areas_list_label }}">
+      {% for en, ar in areas %}<li>{{ ar if t.lang == 'ar' else en }}</li>{% endfor %}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,47 @@
+{#- Delivery truck illustration (vector, brand colours). Faces the reading direction; the logo
+    is an overlay so it never mirrors. Motion is CSS only and stops with prefers-reduced-motion. -#}
+<div class="truck" aria-hidden="true">
+  <svg class="truck-svg" viewBox="0 0 480 240" focusable="false">
+    <g class="truck-speed" stroke="#C9A25A" stroke-width="5" stroke-linecap="round">
+      <path d="M10 78h44"/><path d="M0 112h56"/><path d="M18 146h36"/>
+    </g>
+    <ellipse cx="245" cy="214" rx="196" ry="9" fill="#00352F" opacity=".12"/>
+    <g class="truck-body">
+      <rect x="70" y="40" width="240" height="140" rx="16" fill="#00352F"/>
+      <rect x="70" y="40" width="240" height="140" rx="16" fill="url(#truck-sheen)"/>
+      <rect x="70" y="146" width="240" height="3" fill="#C9A25A"/>
+      <rect x="70" y="152" width="240" height="12" fill="#F47E1F"/>
+      <path d="M310 74h62a14 14 0 0 1 11 5.4l31 38.6a14 14 0 0 1 3 8.6V172a8 8 0 0 1-8 8H310z" fill="#F47E1F"/>
+      <path d="M322 86h46a8 8 0 0 1 6.3 3l23.3 29a3 3 0 0 1-2.4 4.9H322a4 4 0 0 1-4-4V90a4 4 0 0 1 4-4z" fill="#E4EFDF"/>
+      <path d="M346 90l-14 28" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+      <path d="M322 132v40" stroke="#B4530A" stroke-width="2"/>
+      <rect x="330" y="138" width="16" height="5" rx="2.5" fill="#B4530A"/>
+      <rect x="406" y="140" width="11" height="13" rx="3" fill="#FDF2DA"/>
+      <rect x="62" y="174" width="364" height="12" rx="6" fill="#0F1A17"/>
+    </g>
+    <g class="truck-wheel">
+      <circle cx="130" cy="190" r="26" fill="#131615"/>
+      <circle cx="130" cy="190" r="13" fill="#E8E2D1"/>
+      <g class="truck-spokes" stroke="#131615" stroke-width="3" stroke-linecap="round">
+        <path d="M130 179v22M120.5 184.5l19 11M120.5 195.5l19-11"/>
+      </g>
+      <circle cx="130" cy="190" r="4" fill="#131615"/>
+    </g>
+    <g class="truck-wheel">
+      <circle cx="362" cy="190" r="26" fill="#131615"/>
+      <circle cx="362" cy="190" r="13" fill="#E8E2D1"/>
+      <g class="truck-spokes" stroke="#131615" stroke-width="3" stroke-linecap="round">
+        <path d="M362 179v22M352.5 184.5l19 11M352.5 195.5l19-11"/>
+      </g>
+      <circle cx="362" cy="190" r="4" fill="#131615"/>
+    </g>
+    <path class="truck-road" d="M0 230H480" stroke="#E8E2D1" stroke-width="4" stroke-linecap="round" stroke-dasharray="30 18"/>
+    <defs>
+      <linearGradient id="truck-sheen" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity=".10"/>
+        <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+  </svg>
+  <img class="truck-logo" src="{{ root }}assets/img/logo.webp" alt="" width="189" height="240" loading="lazy" decoding="async">
+</div>

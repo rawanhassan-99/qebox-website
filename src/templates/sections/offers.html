@@ -1,0 +1,17 @@
+{% import "partials/ui.html" as ui with context %}
+<section class="section" id="offers" aria-labelledby="offers-title">
+  <div class="container">
+    <div class="offers reveal">
+      <div>
+        <p class="kicker">{{ t.offers_kicker }}</p>
+        <h2 id="offers-title">{{ t.offers_h2 }}</h2>
+        <p class="lead-dark">{{ t.offers_p }}</p>
+        <a class="btn btn-primary btn-lg" href="#download">{{ t.offers_cta }}</a>
+      </div>
+      <div class="offers-art" aria-hidden="true">
+        {{ ui.cat_tile(cats[0]) }}
+        {{ ui.cat_tile(cats[8]) }}
+      </div>
+    </div>
+  </div>
+</section>

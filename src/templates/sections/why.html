@@ -1,0 +1,16 @@
+{% import "partials/ui.html" as ui with context %}
+<section class="section" id="why" aria-labelledby="why-title">
+  <div class="container">
+    <p class="kicker">{{ t.why_kicker }}</p>
+    <h2 id="why-title">{{ t.why_h2 }}</h2>
+    <div class="card-grid">
+      {% for icon, h, p in t.why %}
+      <article class="card reveal">
+        <span class="icon-tile">{{ ui.icon(icon) }}</span>
+        <h3>{{ h }}</h3>
+        <p>{{ p }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

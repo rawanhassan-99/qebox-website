@@ -1,0 +1,26 @@
+{% import "partials/ui.html" as ui with context %}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy reveal">
+      <p class="pill">{{ t.hero_kicker }}</p>
+      <h1 id="hero-title">{{ t.hero_h1a }}<br><span class="accent">{{ t.hero_h1b }}</span></h1>
+      <p class="lead">{{ t.hero_p }}</p>
+      <div class="hero-cta">
+        {% include "partials/stores.html" %}
+        <div class="qr-card">
+          <img src="{{ root }}assets/img/qr-app.svg" alt="{{ t.qr_alt }}" width="104" height="104">
+          <p>{{ t.qr_text }}</p>
+        </div>
+      </div>
+      <ul class="chips">
+        <li><a class="hero-badge" href="#areas">{{ ui.icon("pin") }}<span>{{ t.hero_delivery }}</span></a></li>
+        <li><a class="hero-badge hero-badge-alt" href="{{ c.BRANCH_MAP_URL }}" target="_blank" rel="noopener">{{ ui.icon("route") }}<span>{{ t.hero_branch }}</span>{{ ui.icon("arrow", "hero-badge-go") }}</a></li>
+      </ul>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="phone phone-hero">{{ ui.app_screen("home", live=True) }}</div>
+      <div class="float-card">{{ ui.track_card() }}</div>
+    </div>
+  </div>
+</section>

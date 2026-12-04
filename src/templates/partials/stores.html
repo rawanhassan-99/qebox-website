@@ -1,0 +1,10 @@
+{#- Official store badges (Apple: developer.apple.com, Google: play.google.com/intl/en_us/badges).
+    Apple's Arabic badge isn't available offline, so the English one is used on both pages. -#}
+<div class="stores">
+  <a class="store-badge" href="{{ c.IOS_URL }}" rel="noopener" data-store="ios">
+    <img src="{{ root }}assets/img/badges/app-store-en.svg" alt="{{ t.store_ios_small }} App Store" width="156" height="52">
+  </a>
+  <a class="store-badge" href="{{ c.ANDROID_URL }}" rel="noopener" data-store="android">
+    <img src="{{ root }}assets/img/badges/google-play-{{ t.lang }}.png" alt="{{ t.store_android_small }} Google Play" width="175" height="52">
+  </a>
+</div>

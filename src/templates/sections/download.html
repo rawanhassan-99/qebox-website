@@ -1,0 +1,21 @@
+{% import "partials/ui.html" as ui with context %}
+<section class="section" id="download" aria-labelledby="dl-title">
+  <div class="container">
+    <div class="cta-band">
+      <div class="cta-copy">
+        <h2 id="dl-title">{{ t.cta_h2a }} <span class="accent">{{ t.cta_h2b }}</span></h2>
+        <p>{{ t.cta_p }}</p>
+        <div class="hero-cta">
+          {% include "partials/stores.html" %}
+          <div class="qr-card">
+            <img src="{{ root }}assets/img/qr-app.svg" alt="{{ t.qr_alt }}" width="104" height="104" loading="lazy">
+            <p>{{ t.qr_text }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="cta-visual">
+        <div class="phone phone-crop">{{ ui.app_screen("home", cats_n=6) }}</div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+{% import "partials/ui.html" as ui with context %}
+<section class="section tint" id="categories" aria-labelledby="cats-title">
+  <div class="container">
+    <p class="kicker">{{ t.cats_kicker }}</p>
+    <h2 id="cats-title">{{ t.cats_h2 }}</h2>
+    <ul class="cat-grid">
+      {% for cat in cats %}
+      <li class="reveal">{{ ui.cat_tile(cat) }}</li>
+      {% endfor %}
+      <li class="reveal">
+        <a class="cat cat-more" href="#download">
+          <span class="cat-plus">{{ ui.icon("plus") }}</span>
+          <span class="cat-name">{{ t.cats_more_tile }}</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
