@@ -41,3 +41,15 @@ If you connect your own domain, set `SITE_URL` to it and push.
 
 ## Pages
 `/` (AR), `/en/`, `/privacy/`, `/returns/`, `/en/privacy/`, `/en/returns/`, `/app/` (store redirect for the QR code), `/404.html`.
+
+## Test on iPhone (no iPhone needed)
+
+Uses WebKit, the engine Safari uses on every iPhone, to screenshot the site on iPhone SE, 13 and 15 Pro Max sizes.
+It also reports JavaScript errors and pages that scroll sideways.
+
+    pip install playwright
+    python -m playwright install webkit
+    python tools/iphone_check.py                    # local preview at http://localhost:8765
+    python tools/iphone_check.py https://rawanhassan-99.github.io/qebox-website
+
+Screenshots are saved in iphone-shots/ (not committed).

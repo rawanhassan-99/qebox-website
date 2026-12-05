@@ -388,7 +388,7 @@ h2 { font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; margin-bottom: 40px;
   .site-nav ul a { padding: 14px 4px; border-radius: 0; border-bottom: 1px solid var(--green-700); }
   .site-nav ul a::after { inset-inline: 4px; }
   .nav-actions { justify-content: space-between; margin-top: 16px; }
-  .hero-grid, .split, .about, .offers, .cta-band, .areas-grid { grid-template-columns: 1fr; }
+  .hero-grid, .split, .about, .offers, .cta-band, .areas-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-copy { padding-bottom: 0; }
   .hero-visual { min-height: 460px; }
   .offers-art { margin-inline: auto; }
@@ -402,8 +402,8 @@ h2 { font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; margin-bottom: 40px;
   .hero-cta { flex-direction: column; align-items: stretch; }
   .qr-card { display: none; } /* the QR code is for desktop visitors; phones use the store buttons */
   .float-card { inset-inline-end: -6px; bottom: 48px; width: min(260px, 70vw); font-size: 9.5px; }
-  .offers-art { width: 280px; height: 260px; }
-  .offers-art .cat { width: 160px; }
+  .offers-art { width: 100%; max-width: 280px; height: auto; aspect-ratio: 28 / 26; }
+  .offers-art .cat { width: 57%; }
   .wall-col, .wall-tile { width: 112px; }
   .wall-tile { height: 112px; font-size: 12.5px; border-radius: 22px; }
   .areas-wall { height: 380px; }
