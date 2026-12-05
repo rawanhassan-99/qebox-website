@@ -89,6 +89,19 @@
 
   if (reduce) return; // everything below is decorative motion
 
+  /* ---- Touch screens: play the hover effects while an item crosses the middle of the screen ---- */
+  if (window.matchMedia("(hover: none)").matches && "IntersectionObserver" in window) {
+    document.addEventListener("touchstart", function () {}, { passive: true }); // lets iOS show :active on tap
+    var lit = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var steps = en.target.parentElement && en.target.parentElement.classList.contains("steps");
+        if (en.isIntersecting) en.target.classList.add("lit");
+        else if (!steps) en.target.classList.remove("lit"); // the step bars stay filled
+      });
+    }, { rootMargin: "-35% 0px -35% 0px" });
+    $$(".card, .feature, .steps li, .cat-grid li").forEach(function (el) { lit.observe(el); });
+  }
+
   /* ---- App mock-up: "Delivering to …" cycles through real delivery areas ---- */
   $$("[data-rotate]").forEach(function (b) {
     var names; try { names = JSON.parse(b.getAttribute("data-rotate")); } catch (e) { return; }
