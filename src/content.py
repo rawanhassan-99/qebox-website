@@ -37,6 +37,17 @@ CATEGORIES = [
     ("household", "العناية بالمنزل والمنظفات", "Household & Cleaning", "#6878C8", "#4C58A6"),
 ]
 
+# The first six tiles of the app's home screen (labels as the app shows them), for the
+# "Shop by category" preview in the app section. Colours sampled from the app.
+APP_CATEGORIES = [
+    ("games", "ألعاب وخردوات", "Games & Scraps", "#5E985B", "#3B723B"),
+    ("pets", "حيوانات أليفة", "Pets", "#ECB453", "#DC9627"),
+    ("offers", "عروض كيبوكس", "Qebox Offers", "#C9804D", "#AC602F"),
+    ("school", "أدوات مكتبية و ألعاب", "School Supplies & Games", "#C3574D", "#A02D2A"),
+    ("produce", "الخضروات والفاكهة", "Fruits & Vegetables", "#4D7FB2", "#2A5987"),
+    ("tissues", "الورقيات", "Tissues", "#E57938", "#B9480C"),
+]
+
 # Delivery zones (from the QEBOX dashboard, Area Configuration > Zones): English, Arabic
 AREAS = [
     ("Alex West Compound", "كمبوند أليكس ويست"), ("Al Hadrah Qebli", "الحضرة قبلي"), ("Amreya", "العامرية"),
@@ -120,6 +131,7 @@ T = {
   "app_kicker": "اكتشف تطبيق كيبوكس", "app_h2": "كل اللي تحتاجه عشان تطلب بسهولة",
   "app_categories_caption": "تسوّق حسب القسم.",
   "app_coins_alt": "بطاقة رصيد نقاط كيبوكس",
+  "app_coins_label": "نقاط كيبوكس",
   "app_coins_caption": "شوف رصيد كوينز كيبوكس من حسابك.",
   "app": [
     ("sparkles", "مساعد الطلب بالذكاء الاصطناعي", "يساعدك تختار المنتجات وتجهّز طلبك بسهولة."),
@@ -217,7 +229,8 @@ T = {
   ],
   "app_kicker": "Discover the Qebox app", "app_h2": "Everything you need to order with ease",
   "app_categories_caption": "Shop by category.",
-  "app_coins_alt": "Qebox Coins balance card in Arabic",
+  "app_coins_alt": "Qebox Coins balance card",
+  "app_coins_label": "Qebox Coins",
   "app_coins_caption": "Check your Qebox Coins balance in your profile.",
   "app": [
     ("sparkles", "AI ordering assistant", "Get help choosing products and putting your order together."),

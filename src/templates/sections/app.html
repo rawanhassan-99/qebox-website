@@ -3,11 +3,17 @@
   <div class="container split">
     <div class="app-previews reveal">
       <figure>
-        <img src="{{ root }}assets/img/app/categories-{{ t.lang }}.webp" alt="{{ t.app_categories_caption }}" width="676" height="574" loading="lazy">
+        <div class="app-cats" role="img" aria-label="{{ t.app_categories_caption }}">
+          {% for cat in c.APP_CATEGORIES %}{{ ui.cat_tile(cat) }}{% endfor %}
+        </div>
         <figcaption>{{ t.app_categories_caption }}</figcaption>
       </figure>
       <figure>
-        <img src="{{ root }}assets/img/app/coins-ar.webp" alt="{{ t.app_coins_alt }}" width="687" height="157" loading="lazy">
+        <div class="coins-card" role="img" aria-label="{{ t.app_coins_alt }}">
+          <span class="coins-text"><span class="coins-label">{{ t.app_coins_label }}</span><span class="coins-value">0</span></span>
+          <span class="coins-ico">{{ ui.icon("coin") }}</span>
+          <span class="coins-go">{{ ui.icon("chevron") }}</span>
+        </div>
         <figcaption>{{ t.app_coins_caption }}</figcaption>
       </figure>
     </div>
