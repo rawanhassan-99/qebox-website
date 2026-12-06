@@ -212,7 +212,7 @@ h2 { font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; margin-bottom: 40px;
 .icon-tile { width: 54px; height: 54px; border-radius: var(--r-md); background: var(--green-900); color: var(--orange-500); display: grid; place-items: center; }
 .icon-tile .ico { width: 26px; height: 26px; }
 
-/* ===== Category tiles (shared by the grid, the offers art and the phone screen) ===== */
+/* ===== Category tiles (shared by the grid, the app preview and the phone screen) ===== */
 .cat { position: relative; display: block; aspect-ratio: 207 / 241; border-radius: 1.4em; overflow: hidden; color: var(--white); text-decoration: none; isolation: isolate;
   background: linear-gradient(165deg, var(--c1), var(--c2)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
 .cat::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(120% 70% at 100% 0%, rgba(255, 255, 255, .22), transparent 60%); }
@@ -266,14 +266,6 @@ h2 { font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; margin-bottom: 40px;
 .feature h3 { font-size: 18px; margin: 14px 0 6px; }
 .feature p { color: var(--mint); font-size: 15px; }
 
-.offers { background: var(--cream-100); border-radius: var(--r-xl); padding: clamp(32px, 5vw, 56px); display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
-.offers h2 { margin-bottom: 36px; }
-.offers-art { position: relative; width: 320px; height: 290px; }
-.offers-art .cat { position: absolute; width: 190px; box-shadow: var(--shadow); }
-.offers-art .cat:first-child { inset-inline-start: 0; top: 36px; transform: rotate(-6deg); animation: tilt-a 7s ease-in-out infinite; }
-.offers-art .cat:last-child { inset-inline-end: 0; top: 0; transform: rotate(5deg); animation: tilt-b 7s ease-in-out infinite; }
-@keyframes tilt-a { 50% { transform: rotate(-4deg) translateY(-8px); } }
-@keyframes tilt-b { 50% { transform: rotate(7deg) translateY(6px); } }
 
 /* ===== Delivery areas: copy + truck | tilted wall of tiles ===== */
 .areas-sec { overflow: hidden; }
@@ -324,7 +316,8 @@ h2 { font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; margin-bottom: 40px;
 .paused .wall-toggle .ico-play { display: block; fill: currentColor; }
 
 .about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: start; }
-.about .lead-dark { margin-top: 0; }
+.about .lead-dark { margin-top: 0; margin-bottom: 16px; }
+.about-tagline { margin-top: 8px; font-size: 20px; font-weight: 700; color: var(--green-900); border-inline-start: 4px solid var(--orange-500); padding-inline-start: 14px; }
 .about-cards { display: grid; gap: 16px; }
 .about-cards h3 { margin-top: 0; }
 
@@ -406,10 +399,9 @@ h2 { font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; margin-bottom: 40px;
   .site-nav ul a { padding: 14px 4px; border-radius: 0; border-bottom: 1px solid var(--green-700); }
   .site-nav ul a::after { inset-inline: 4px; }
   .nav-actions { justify-content: space-between; margin-top: 16px; }
-  .hero-grid, .split, .about, .offers, .cta-band, .areas-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid, .split, .about, .cta-band, .areas-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-copy { padding-bottom: 0; }
   .hero-visual { min-height: 460px; }
-  .offers-art { margin-inline: auto; }
   .areas-wall { height: 440px; }
   .truck-stage { margin-inline: auto; max-width: 360px; }
 }
@@ -420,8 +412,6 @@ h2 { font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; margin-bottom: 40px;
   .hero-cta { flex-direction: column; align-items: stretch; }
   .qr-card { display: none; } /* the QR code is for desktop visitors; phones use the store buttons */
   .float-card { inset-inline-end: -6px; bottom: 48px; width: min(260px, 70vw); font-size: 9.5px; }
-  .offers-art { width: 100%; max-width: 280px; height: auto; aspect-ratio: 28 / 26; }
-  .offers-art .cat { width: 57%; }
   .wall-col, .wall-tile { width: 112px; }
   .wall-tile { height: 112px; font-size: 12.5px; border-radius: 22px; }
   .areas-wall { height: 380px; }

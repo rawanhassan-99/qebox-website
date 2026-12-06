@@ -4,7 +4,7 @@
 <script type="application/ld+json">{{ jsonld }}</script>
 {% endblock %}
 {% block main %}
-{% for name in ["hero", "why", "categories", "how", "app", "offers", "areas", "about", "faq", "download"] %}
+{% for name in ["hero", "why", "categories", "how", "app", "areas", "about", "faq", "download"] %}
 {% include "sections/" ~ name ~ ".html" %}
 {% endfor %}
 {% endblock %}

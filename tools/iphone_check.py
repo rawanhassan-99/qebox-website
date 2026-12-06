@@ -2,7 +2,7 @@
 """Screenshot the site on iPhone sizes using WebKit (Safari's engine), no iPhone needed.
 
     pip install playwright && python -m playwright install webkit
-    python tools/iphone_check.py                      # tests the local preview (http://localhost:8765)
+    python tools/iphone_check.py                      # tests the local preview (http://127.0.0.1:8790)
     python tools/iphone_check.py https://rawanhassan-99.github.io/qebox-website
 
 Screenshots go to iphone-shots/ (not committed). Also prints any JavaScript errors
@@ -13,7 +13,7 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8765").rstrip("/")
+BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8790").rstrip("/")
 OUT = Path(__file__).resolve().parent.parent / "iphone-shots"
 DEVICES = ["iPhone SE", "iPhone 13", "iPhone 15 Pro Max"]
 PAGES = {"ar": "/", "en": "/en/", "privacy": "/privacy/", "404": "/no-such-page/"}

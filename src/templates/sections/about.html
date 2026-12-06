@@ -4,7 +4,8 @@
     <div>
       <p class="kicker">{{ t.about_kicker }}</p>
       <h2 id="about-title">{{ t.about_h2 }}</h2>
-      <p class="lead-dark">{{ t.about_p }}</p>
+      {% for para in t.about_p %}<p class="lead-dark">{{ para }}</p>{% endfor %}
+      <p class="about-tagline">{{ t.about_tagline }}</p>
     </div>
     <div class="about-cards">
       <article class="card reveal"><h3>{{ t.vision_h }}</h3><p>{{ t.vision_p }}</p></article>

@@ -7,7 +7,7 @@ Static, bilingual (Arabic RTL default + English LTR) marketing site. No backend,
 - `src/content.py` — ALL text (AR + EN), links, contact details, categories, delivery areas.
 - `src/templates/` — Jinja2 layouts:
   - `base.html`, `index.html` (just lists the sections), `policy.html`, `404.html`, `app.html` (QR redirect)
-  - `sections/` — one file per homepage section (hero, why, categories, how, app, offers, areas, about, faq, download)
+  - `sections/` — one file per homepage section (hero, why, categories, how, app, areas, about, faq, download)
   - `partials/` — header, footer, store buttons, truck illustration, and `ui.html` (macros: icons,
     category tiles, the live HTML app mock-up and the order-tracking card)
 - `src/static/assets/` — CSS, JS, fonts, images. Category images in `img/cats/` are transparent
@@ -49,7 +49,7 @@ It also reports JavaScript errors and pages that scroll sideways.
 
     pip install playwright
     python -m playwright install webkit
-    python tools/iphone_check.py                    # local preview at http://localhost:8765
+    python tools/iphone_check.py                    # local preview at http://127.0.0.1:8790
     python tools/iphone_check.py https://rawanhassan-99.github.io/qebox-website
 
 Screenshots are saved in iphone-shots/ (not committed).
